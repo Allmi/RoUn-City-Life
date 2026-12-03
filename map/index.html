@@ -119,6 +119,8 @@ h2{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,3.2vw,34px)
   .tip{width:min(240px,82%)}
 }
 @media (prefers-reduced-motion: reduce){ *{transition:none!important;scroll-behavior:auto!important} }
+.moon{text-decoration:none;opacity:.28;filter:grayscale(1);transition:opacity .4s,filter .4s}
+.moon:hover,.moon:focus-visible{opacity:.9;filter:none}
 </style>
 
 </head>
@@ -168,7 +170,7 @@ h2{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,3.2vw,34px)
     <div class="wgroup"><h3>Beyond the city</h3><div class="entries" id="w-beyond"></div></div>
   </section>
 
-  <p class="foot"><a href="../">← Modern Omegaverse City Life</a> · Map v0.4 · painted map, label-free panorama. Names marked draft may still change.</p>
+  <p class="foot"><a href="../">← Modern Omegaverse City Life</a> · Map v0.4 · painted map, label-free panorama. Names marked draft may still change. <a class="moon" href="../hunt/" aria-label="After dark">🌒</a></p>
 </div>
 
 <script src="../places/pages.js"></script>

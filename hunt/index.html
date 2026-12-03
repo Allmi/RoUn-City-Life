@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Intake</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Caveat:wght@500;700&family=Anton&display=swap">
+<style>
+/* HUNT intake as worn carbon-copy paperwork on a dark desk under one lamp:
+   envelope (adults door) -> white office copy (who) -> canary floor copy (designation) -> pink debtor's copy (notice) -> torn receipt.
+   Typed text = Special Elite, pen and pencil = Caveat, rubber stamps = Anton through a rough-ink SVG filter. */
+:root{
+  --desk:#0d0b09; --ink:#24201b; --typed:#2b2620; --pencil:#6f6a62; --pen:#a3201b; --stamp:#b3261e;
+  --manila:#c7ae7f; --white:#ebe5d6; --canary:#e8d998; --pink:#e5c2b9; --receipt:#efe9dc;
+  --f-type:"Special Elite", "Courier New", monospace;
+  --f-hand:"Caveat", "Segoe Print", cursive;
+  --f-stamp:"Anton", Impact, "Arial Narrow", sans-serif;
+  --noise:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='220' height='220'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.2  0 0 0 0 0.15  0 0 0 0 0.1  0 0 0 .11 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--desk);color:var(--typed);font-family:var(--f-type);font-size:16px;line-height:1.55;min-height:100vh;
+  display:flex;flex-direction:column;
+  background-image:radial-gradient(ellipse 70% 55% at 50% 28%, rgba(255,205,140,.13), transparent 70%),
+    radial-gradient(ellipse at 50% 120%, rgba(0,0,0,.6), transparent 60%), var(--noise)}
+main{flex:1;display:grid;place-items:center;padding:56px 16px 18px}
+
+/* --- paper --- */
+.sheet{display:none;position:relative;width:min(600px,94vw);padding:46px 48px 40px;
+  background-color:var(--white);background-image:var(--noise),
+    linear-gradient(180deg, rgba(255,255,255,.18), rgba(0,0,0,.05) 70%, rgba(0,0,0,.12));
+  box-shadow:0 1px 0 rgba(255,255,255,.25) inset, 0 22px 40px -12px rgba(0,0,0,.75), 0 2px 6px rgba(0,0,0,.5);
+  transform:rotate(var(--tilt,-.6deg))}
+.sheet.on{display:block;animation:drop .55s cubic-bezier(.2,.8,.2,1) both}
+@keyframes drop{from{opacity:0;transform:translateY(-14px) rotate(calc(var(--tilt,-.6deg) - 1.5deg))}to{opacity:1;transform:rotate(var(--tilt,-.6deg))}}
+/* fold crease */
+.sheet::after{content:"";position:absolute;left:0;right:0;top:38%;height:1px;background:linear-gradient(90deg,transparent,rgba(0,0,0,.10) 15%,rgba(0,0,0,.10) 85%,transparent);
+  box-shadow:0 1px 0 rgba(255,255,255,.35);pointer-events:none}
+/* staple */
+.staple{position:absolute;top:16px;left:18px;width:34px;height:6px;border:2px solid #8c8d8e;border-bottom:none;border-radius:2px 2px 0 0;transform:rotate(-24deg);opacity:.85}
+.white{--tilt:-.6deg;background-color:var(--white)}
+.canary{--tilt:.5deg;background-color:var(--canary)}
+.pink{--tilt:-.35deg;background-color:var(--pink)}
+.manila{--tilt:.8deg;background-color:var(--manila);padding-top:64px}
+.manila::after{display:none}
+.manila::before{content:"";position:absolute;left:0;right:0;top:0;height:64px;
+  background:linear-gradient(170deg, rgba(0,0,0,.14) 0 50%, transparent 50%),linear-gradient(190deg, rgba(0,0,0,.14) 0 50%, transparent 50%);
+  background-size:50% 100%;background-position:left top,right top;background-repeat:no-repeat}
+.receipt{--tilt:1.2deg;width:min(380px,90vw);background-color:var(--receipt);padding:34px 30px 30px;
+  -webkit-mask:radial-gradient(circle 5px at 50% 0,transparent 98%,#000) 0 0/14px 100% repeat-x;
+          mask:radial-gradient(circle 5px at 50% 0,transparent 98%,#000) 0 0/14px 100% repeat-x}
+.receipt::after{display:none}
+
+/* --- typed parts --- */
+.head{display:flex;justify-content:space-between;gap:12px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;
+  border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:6px}
+.sub{display:flex;justify-content:space-between;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#5d564c;margin-bottom:26px}
+h1,h2{font-family:var(--f-type);font-weight:400;margin:0 0 6px;letter-spacing:.02em}
+h1{font-size:clamp(26px,5vw,34px)}
+h2{font-size:clamp(22px,4.4vw,28px)}
+p{margin:0 0 12px}
+.label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:#5d564c;margin:22px 0 8px}
+
+/* options typed as checkbox lines */
+.opts{display:grid;gap:4px;margin:6px 0 4px}
+.opt{all:unset;box-sizing:border-box;position:relative;display:flex;align-items:center;gap:14px;padding:9px 6px;cursor:pointer;
+  font-family:var(--f-type);font-size:18px;color:var(--typed);border-bottom:1px dotted rgba(0,0,0,.35)}
+.opt:hover .box,.opt:focus-visible .box{background:rgba(163,32,27,.08)}
+.opt:focus-visible{outline:1px dashed var(--pen);outline-offset:2px}
+.box{flex:none;position:relative;width:22px;height:22px;border:1.6px solid var(--ink)}
+.tick{position:absolute;left:-4px;top:-10px;width:34px;height:34px;overflow:visible}
+.tick path{fill:none;stroke:var(--pen);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:60;stroke-dashoffset:60}
+.opt.picked .tick path{animation:draw .45s ease-out forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.opt .code{margin-left:auto;font-size:11px;letter-spacing:.14em;color:#6d665b}
+/* not for you: struck through */
+.opt[aria-disabled="true"]{cursor:not-allowed;color:#6f675c}
+.opt[aria-disabled="true"] .txt{text-decoration:line-through;text-decoration-color:rgba(36,32,27,.7);text-decoration-thickness:1.5px}
+.opt[aria-disabled="true"]:hover .box{background:none}
+.note{position:absolute;right:-6px;top:50%;transform:translateY(-50%) rotate(-4deg);font-family:var(--f-hand);font-weight:700;
+  font-size:22px;color:var(--pen);white-space:nowrap;opacity:0;transition:opacity .35s;pointer-events:none}
+.opt.noted .note{opacity:1}
+
+/* handwriting */
+.pencil{font-family:var(--f-hand);font-weight:500;font-size:22px;color:var(--pencil);transform:rotate(-2deg);display:inline-block;line-height:1.1}
+.margin{display:block;text-align:right;margin:2px 0 -6px}
+
+/* stamps */
+.stamp{display:inline-block;font-family:var(--f-stamp);color:var(--stamp);border:3px solid var(--stamp);padding:2px 10px 0;
+  letter-spacing:.06em;text-transform:uppercase;line-height:1.15;mix-blend-mode:multiply;opacity:.88;filter:url(#ink)}
+.stamp.tilt{transform:rotate(-7deg)}
+.env-stamp{font-size:clamp(22px,5vw,30px);margin:6px 0 22px}
+.accept-stamp{position:absolute;right:40px;top:186px;font-size:22px;transform:rotate(9deg) scale(1.6);opacity:0}
+.sheet.on .accept-stamp{animation:thunk .35s .35s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes thunk{to{transform:rotate(9deg) scale(1);opacity:.88}}
+
+/* assignment */
+.task{font-family:var(--f-type);font-size:clamp(30px,7.4vw,46px);line-height:1.05;margin:4px 0 18px;color:#1c1814;letter-spacing:.01em}
+ol{margin:0 0 0 1.3em;padding:0}
+ol li{margin:0 0 6px;padding-left:4px}
+.deeper{display:block;margin:14px 0 0;text-align:right;font-family:var(--f-hand);font-weight:500;font-size:23px;
+  color:var(--pencil);transform:rotate(-3deg);opacity:0;transition:opacity 3.5s ease}
+.deeper.on{opacity:.75}
+
+/* signature row */
+.sign{display:flex;align-items:flex-end;gap:18px;flex-wrap:wrap;margin-top:34px}
+.sigbtn{all:unset;cursor:pointer;position:relative;flex:1 1 230px;min-height:58px;border-bottom:1.5px solid var(--ink);font-size:12px;letter-spacing:.14em;text-transform:uppercase;display:flex;align-items:flex-end;padding-bottom:4px}
+.sigbtn:focus-visible{outline:1px dashed var(--pen);outline-offset:3px}
+.sigbtn .x{font-size:18px;margin-right:8px}
+.sigbtn svg{position:absolute;left:34px;bottom:6px;width:180px;height:52px;overflow:visible}
+.sigbtn path{fill:none;stroke:#1e2a5a;stroke-width:2.2;stroke-linecap:round;stroke-dasharray:520;stroke-dashoffset:520}
+.sigbtn.signed path{animation:draw .9s ease-in-out forwards}
+.decline{all:unset;position:relative;cursor:not-allowed;display:flex;align-items:center;gap:10px;font-size:15px;color:#6f675c;padding-bottom:6px}
+.decline .txt{text-decoration:line-through}
+.decline .note{right:auto;left:-46px;top:-34px;transform:rotate(-5deg)}
+.decline.noted .note{opacity:1}
+
+/* buttons on envelope and receipt */
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.act{all:unset;cursor:pointer;font-family:var(--f-type);font-size:15px;padding:10px 14px;border:1.5px solid var(--ink);color:var(--ink);background:rgba(255,255,255,.12)}
+.act:hover,.act:focus-visible{background:var(--ink);color:var(--white)}
+.act.quiet{border-style:dashed;background:none}
+
+.receipt h2{font-size:20px;text-align:center;letter-spacing:.2em}
+.receipt .row{display:flex;justify-content:space-between;border-bottom:1px dotted rgba(0,0,0,.4);padding:6px 0;font-size:14px}
+.receipt .filed{display:block;width:max-content;margin:18px auto 14px;font-size:26px}
+.receipt p{font-size:14px;text-align:center}
+
+footer{padding:16px 20px 26px;text-align:center;font-family:var(--f-hand);font-size:19px;color:#9c9387}
+footer p{margin:0}
+
+@media (max-width:520px){
+  .sheet{padding:40px 24px 32px}
+  .margin{text-align:left;margin:4px 0 0}
+  .accept-stamp{position:relative;right:auto;top:auto;display:inline-block;margin:0 0 14px}
+  .keep{display:none}
+  .note{position:static;transform:rotate(-3deg);margin-left:8px;font-size:19px;display:none}
+  .opt.noted .note,.decline.noted .note{display:inline}
+}
+@media (prefers-reduced-motion:reduce){
+  .sheet.on,.sheet.on .accept-stamp{animation:none;opacity:1}
+  .sheet.on .accept-stamp{transform:rotate(9deg)}
+  .opt.picked .tick path,.sigbtn.signed path{animation:none;stroke-dashoffset:0}
+  .deeper{transition:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="7" result="t"/>
+    <feColorMatrix in="t" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.45" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in" result="c"/>
+    <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="1" seed="3" result="w"/>
+    <feDisplacementMap in="c" in2="w" scale="2.2"/></filter>
+</svg>
+
+<main aria-live="polite">
+
+  <!-- 0 · envelope: adults door -->
+  <section class="sheet manila on" id="s-door" aria-labelledby="h-door">
+    <div class="head"><span>By hand</span><span>Not for the post</span></div>
+    <span class="stamp env-stamp tilt">Adults only</span>
+    <h1 id="h-door">Private. Do not open if you are under 18.</h1>
+    <p>Inside is paperwork for adults. If that is not you, leave it sealed.</p>
+    <p class="pencil">You were expected.</p>
+    <div class="acts">
+      <button class="act" type="button" data-next="s-who">Open it. I am 18 or over.</button>
+      <a class="act quiet" href="../map/">Leave it sealed</a>
+    </div>
+  </section>
+
+  <!-- 1 · white office copy: who -->
+  <section class="sheet white" id="s-who" aria-labelledby="h-who">
+    <span class="staple" aria-hidden="true"></span>
+    <div class="head"><span>Accounts · Intake</span><span>Form HM-7</span></div>
+    <div class="sub"><span>White · office copy</span><span>Part 1 of 3</span></div>
+    <h2 id="h-who">1. Who are you?</h2>
+    <p class="label">Tick one</p>
+    <div class="opts">
+      <button class="opt" type="button" aria-disabled="true"><span class="box"></span><span class="txt">I am a Master.</span><span class="note">invited. you weren't.</span></button>
+      <button class="opt" type="button" aria-disabled="true"><span class="box"></span><span class="txt">I am an Operator.</span><span class="note">there is no operator.</span></button>
+      <button class="opt" type="button" data-next="s-des"><span class="box"><svg class="tick" viewBox="0 0 34 34"><path d="M6 19 C9 21 11 25 13 28 C17 18 23 9 31 3"/></svg></span><span class="txt">I am a Debtor.</span></button>
+    </div>
+  </section>
+
+  <!-- 2 · canary floor copy: designation -->
+  <section class="sheet canary" id="s-des" aria-labelledby="h-des">
+    <span class="staple" aria-hidden="true"></span>
+    <div class="head"><span>Accounts · Intake</span><span>Form HM-7</span></div>
+    <div class="sub"><span>Canary · floor copy</span><span>Part 2 of 3</span></div>
+    <h2 id="h-des">2. Secondary designation</h2>
+    <p class="pencil margin">we already know. answer anyway.</p>
+    <p class="label">Tick one</p>
+    <div class="opts">
+      <button class="opt" type="button" data-des="alpha"><span class="box"><svg class="tick" viewBox="0 0 34 34"><path d="M6 19 C9 21 11 25 13 28 C17 18 23 9 31 3"/></svg></span><span class="txt">Alpha</span><span class="code">A</span></button>
+      <button class="opt" type="button" data-des="beta"><span class="box"><svg class="tick" viewBox="0 0 34 34"><path d="M6 19 C9 21 11 25 13 28 C17 18 23 9 31 3"/></svg></span><span class="txt">Beta</span><span class="code">B</span></button>
+      <button class="opt" type="button" data-des="omega"><span class="box"><svg class="tick" viewBox="0 0 34 34"><path d="M6 19 C9 21 11 25 13 28 C17 18 23 9 31 3"/></svg></span><span class="txt">Omega</span><span class="code">O</span></button>
+    </div>
+  </section>
+
+  <!-- 3 · pink debtor's copy: notice -->
+  <section class="sheet pink" id="s-task" aria-labelledby="h-task">
+    <span class="staple" aria-hidden="true"></span>
+    <div class="head"><span>Notice of assignment</span><span id="acct">HM-0000</span></div>
+    <div class="sub"><span>Pink · debtor's copy<span class="keep"> · keep this</span></span><span>Part 3 of 3</span></div>
+    <span class="stamp accept-stamp">Debt accepted</span>
+    <h2 id="h-task">3. What you must do</h2>
+    <p class="task" id="t-big"></p>
+    <ol id="t-body"></ol>
+    <p class="deeper" id="t-deeper" aria-hidden="true"></p>
+    <div class="sign">
+      <button class="sigbtn" type="button" id="sign" data-next="s-done"><span class="x">✕</span>Sign to accept
+        <svg viewBox="0 0 180 52" aria-hidden="true"><path d="M4 38 C14 10 22 8 24 30 C26 46 34 20 42 22 C50 24 44 44 56 34 C66 26 70 12 78 18 C86 24 80 40 92 34 C104 28 112 30 120 26 C134 20 150 24 176 14"/></svg>
+      </button>
+      <button class="decline" type="button" aria-disabled="true"><span class="box"></span><span class="txt">Decline</span><span class="note">debtors don't.</span></button>
+    </div>
+  </section>
+
+  <!-- 4 · torn receipt -->
+  <section class="sheet receipt" id="s-done" aria-labelledby="h-done">
+    <h2 id="h-done">RECEIVED</h2>
+    <div class="row"><span>Account</span><span id="acct2">HM-0000</span></div>
+    <div class="row"><span>Assignment</span><span id="role">—</span></div>
+    <div class="row"><span>Rounds</span><span>every 2nd week</span></div>
+    <span class="stamp filed tilt">Filed</span>
+    <p>You do not need an address.<br>The address will find you.</p>
+    <div class="acts" style="justify-content:center">
+      <a class="act" href="../map/">Back to the city</a>
+      <button class="act quiet" type="button" data-next="s-who" data-reset>File again</button>
+    </div>
+  </section>
+
+</main>
+<footer><p>Hey. This is fiction. In real life, nobody gets to own you.</p></footer>
+
+<script>
+const TASKS={
+  alpha:{big:"I HUNT.", role:"Garden · Hunter",
+    body:["Round night, after dark. You enter the Garden with the others.",
+          "Somewhere ahead of you, someone is already running. Finish the round.",
+          "The figure on your account goes down. You do not get to see the figure."],
+    deeper:"someone is betting on how you run, too."},
+  beta:{big:"I MANAGE THE COMMODITIES.", role:"Garden · station",
+    body:["You hold a tablet at a Garden station. Check names, open gates, take what is handed to you.",
+          "You will not smell much. You will not say anything.",
+          "Your silence is part of the payment."],
+    deeper:"your silence is on the list as well."},
+  omega:{big:"I AM THE COMMODITY.", role:"Garden · listed",
+    body:["You do not need to do anything. You have been listed.",
+          "Wear what you are given. When the light changes, run.",
+          "Your value has already been set."],
+    deeper:"so is everyone else."}
+};
+const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+let deeperTimer=null;
+function show(id){
+  document.querySelectorAll(".sheet").forEach(s=>s.classList.toggle("on",s.id===id));
+  document.querySelectorAll(".picked,.noted,.signed").forEach(x=>x.classList.remove("picked","noted","signed"));
+  const first=document.querySelector("#"+id+" .opt:not([aria-disabled='true']), #"+id+" .act, #"+id+" .sigbtn");
+  if(first) first.focus({preventScroll:true});
+  window.scrollTo(0,0);
+}
+function account(){
+  const n=Math.floor(1000+Math.random()*9000), l="ABCDEFGHJKLMNPRSTUVWXYZ"[Math.floor(Math.random()*23)];
+  return "HM-"+n+"-"+l;
+}
+function later(fn,ms){ reduce?fn():setTimeout(fn,ms); }
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".opt,.act,.sigbtn,.decline"); if(!b) return;
+  if(b.getAttribute("aria-disabled")==="true"){ b.classList.add("noted"); return; }
+  if(b.dataset.des){
+    const t=TASKS[b.dataset.des], acct=account();
+    b.classList.add("picked");
+    document.getElementById("t-big").textContent=t.big;
+    document.getElementById("t-body").innerHTML=t.body.map(x=>`<li>${x}</li>`).join("");
+    document.getElementById("role").textContent=t.role;
+    const d=document.getElementById("t-deeper"); d.textContent=t.deeper; d.classList.remove("on"); d.setAttribute("aria-hidden","true");
+    document.getElementById("acct").textContent=acct; document.getElementById("acct2").textContent=acct;
+    later(()=>{show("s-task"); clearTimeout(deeperTimer);
+      deeperTimer=setTimeout(()=>{d.classList.add("on");d.removeAttribute("aria-hidden")},reduce?0:4200)},650);
+    return;
+  }
+  if(b.classList.contains("sigbtn")){ b.classList.add("signed"); later(()=>show(b.dataset.next),1050); return; }
+  if(b.dataset.next){
+    if(b.classList.contains("opt")){ b.classList.add("picked"); later(()=>show(b.dataset.next),650); }
+    else show(b.dataset.next);
+  }
+});
+</script>
+</body>
+</html>
