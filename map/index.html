@@ -3,59 +3,41 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Bellgrave City Map and City Wiki: districts, places, landmarks, and the roads out of the city.">
 <title>Bellgrave City Map</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gloock&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..600;1,9..144,300..500&family=Figtree:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../assets/city.css">
+<script>document.documentElement.classList.add("js");try{var t=localStorage.getItem("bellgrave-theme");if(t)document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
 <style>
-/* Layout: a civic street map of a river capital — header, map with grid references and pins, a scrolling strip of place cards, then the city wiki. */
-:root{
-  --paper:#eef0ea; --land:#e2e5da; --zone:#d4d9cc; --bldg:#bcc3b6; --tower:#97a9b1; --tower-top:#c4d1d6;
-  --water:#9fc2cc; --water-edge:#7aa6b4; --park:#bdd0ad; --hill:#bcc3c9; --hill-snow:#f4f6f5;
-  --ink:#1e2a2f; --muted:#56656a; --line:#c6ccbf; --rail:#2e3c43; --accent:#b8661f; --accent-soft:#f1dcc6;
-  --card:#f7f8f4; --shadow:rgba(30,42,47,.16);
-  --f-display:"Gloock", "Iowan Old Style", Georgia, serif;
-  --f-body:"Figtree", "Segoe UI", system-ui, sans-serif;
-  --f-mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
-}
-@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
-  --paper:#11171a; --land:#182025; --zone:#1f292e; --bldg:#2b373c; --tower:#45606b; --tower-top:#6d8a95;
-  --water:#1f4252; --water-edge:#2c6175; --park:#253627; --hill:#283137; --hill-snow:#55636a;
-  --ink:#e4eae6; --muted:#97a6a7; --line:#2c373c; --rail:#c3ced1; --accent:#efa04c; --accent-soft:#3a2a1a;
-  --card:#161e22; --shadow:rgba(0,0,0,.45); color-scheme:dark }}
-:root[data-theme="dark"]{
-  --paper:#11171a; --land:#182025; --zone:#1f292e; --bldg:#2b373c; --tower:#45606b; --tower-top:#6d8a95;
-  --water:#1f4252; --water-edge:#2c6175; --park:#253627; --hill:#283137; --hill-snow:#55636a;
-  --ink:#e4eae6; --muted:#97a6a7; --line:#2c373c; --rail:#c3ced1; --accent:#efa04c; --accent-soft:#3a2a1a;
-  --card:#161e22; --shadow:rgba(0,0,0,.45); color-scheme:dark }
-
-*{box-sizing:border-box}
-html{color-scheme:light}
-body{margin:0}
-body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55}
-.page{max-width:1240px;margin:0 auto;padding-inline:clamp(16px,3vw,32px);padding-block:28px 56px;display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
-.page > *{min-width:0}
-a{color:inherit}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-
-/* header */
+/* Map page: city hall title band with facts, the painted map with grid pins, a strip of place cards,
+   then the City Wiki with a sticky index beside it. Colours and header/footer come from ../assets/city.css. */
 .head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px 32px;align-items:end}
-.kicker{font-family:var(--f-mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:0}
-h1{font-family:var(--f-display);font-weight:400;font-size:clamp(44px,7vw,84px);line-height:.95;margin:6px 0 10px;text-wrap:balance}
-.tagline{font-family:var(--f-display);font-size:clamp(18px,2.2vw,24px);margin:0 0 8px}
-.intro{color:var(--muted);max-width:62ch;margin:0}
-.facts{display:grid;grid-template-columns:auto auto;gap:4px 16px;font-size:13px;margin:0;padding:12px 16px;border:1px solid var(--line);border-radius:4px}
-.facts dt{font-family:var(--f-mono);color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:11px;align-self:center}
-.facts dd{margin:0}
+.head h1{margin-bottom:6px}
+.intro{color:var(--muted);max-width:66ch;margin:0}
+.facts{display:grid;grid-template-columns:auto auto;gap:0 18px;font-size:15px;margin:0;padding:6px 0;background:var(--card);border-radius:var(--r-lg);box-shadow:0 14px 30px var(--shadow);overflow:hidden;min-width:260px}
+.facts dt,.facts dd{padding:9px 0;border-bottom:1px dashed var(--line-2)}
+.facts dt{font:italic 400 15px/1.5 var(--f-display);color:var(--muted);padding-left:20px}
+.facts dd{margin:0;padding-right:20px}
+.facts > :nth-last-child(-n+2){border-bottom:0}
+.mappage{display:grid;gap:40px;padding-block:30px 8px}
+.mappage > *{min-width:0}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:0;list-style:none;font-size:13.5px;color:var(--muted)}
+.legend li{display:flex;align-items:center;gap:7px}
+.legend{font-family:var(--f-display);font-style:italic;font-size:15px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 2px var(--paper)}
+.legend i.sq{border-radius:2px;background:var(--rail);width:11px;height:11px}
+.legend i.sm{width:9px;height:9px;background:var(--water-edge)}
 
 /* map */
-.mapscroll{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--land);scrollbar-width:thin}
+.mapscroll{overflow-x:auto;border:6px solid var(--card);border-radius:var(--r-lg);background:var(--land);scrollbar-width:thin;box-shadow:0 14px 34px var(--shadow)}
 .mapwrap{position:relative;width:100%;aspect-ratio:1536/848;max-width:none}
 .mapwrap > img{position:absolute;inset:0;width:100%;height:100%;display:block;user-select:none}
-.maphint{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.maphint{margin:10px 0 0;font-size:13.5px;color:var(--muted)}
 .pin{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;border:0;background:none;padding:6px;cursor:pointer;color:var(--ink);font:600 13px/1 var(--f-body)}
 .pin .dot{width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--paper),0 2px 6px var(--shadow);flex:none;transition:transform .15s}
-.pin .lab{display:none;background:var(--paper);padding:4px 7px;border-radius:3px;box-shadow:0 1px 4px var(--shadow);white-space:nowrap}
+.pin .lab{display:none;background:var(--paper);padding:5px 9px;border-radius:999px;font-family:var(--f-display);font-weight:500;box-shadow:0 1px 4px var(--shadow);white-space:nowrap}
 .pin:hover .lab,.pin.on .lab,.pin:focus-visible .lab{display:block}
 .pin:not(.mark) .lab{display:block}
 .pin{transform:translate(-13px,-50%)}
@@ -68,80 +50,109 @@ h1{font-family:var(--f-display);font-weight:400;font-size:clamp(44px,7vw,84px);l
 .pin.mark .dot{width:11px;height:11px;background:var(--water-edge);box-shadow:0 0 0 2px var(--paper),0 2px 6px var(--shadow)}
 .pin.mark .lab{font-weight:500}
 .pin:hover .dot,.pin.on .dot,.pin:focus-visible .dot{transform:scale(1.3)}
-.pin.on .lab{background:var(--ink);color:var(--paper)}
-.tip{position:absolute;z-index:5;width:min(270px,70%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 28px var(--shadow);padding:12px 14px;pointer-events:auto}
+.pin.on .lab{background:var(--civic);color:var(--on-civic)}
+.tip{position:absolute;z-index:5;width:min(270px,70%);background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 28px var(--shadow-2);padding:12px 14px;pointer-events:auto}
 .tip::after{content:"";position:absolute;left:var(--arrow,50%);width:12px;height:12px;background:var(--card);border-right:1px solid var(--line);border-bottom:1px solid var(--line);transform:translateX(-50%) rotate(45deg)}
 .tip.below::after{top:-7px;transform:translateX(-50%) rotate(225deg)}
 .tip.above::after{bottom:-7px}
-.tip .t-ref{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+.tip .t-ref{font:italic 400 14px/1.3 var(--f-display);color:var(--accent-ink);}
 .tip h3{font-family:var(--f-display);font-weight:400;font-size:22px;margin:2px 0 4px}
 .tip p{margin:0 0 8px;font-size:14px;color:var(--muted)}
-.tip a{font-weight:600;font-size:14px;color:var(--accent);text-decoration:none}
+.tip a{font-weight:600;font-size:14px;color:var(--accent-ink);text-decoration:none}
 .tip a:hover{text-decoration:underline}
 
 /* strip */
-.sechead{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap}
-h2{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,3.2vw,34px);margin:0}
-.sechead p{margin:0;color:var(--muted);font-size:14px}
 .stripnav{display:flex;gap:8px}
-.stripnav button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
-.stripnav button:hover{border-color:var(--accent)}
-.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,260px);gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 14px;scrollbar-width:thin}
-.place{scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;background:var(--card);border:1px solid var(--line);border-radius:6px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s, box-shadow .15s}
+.stripnav button{width:40px;height:40px;border-radius:50%;border:1px solid var(--line-2);background:var(--card);color:var(--ink);font-size:18px;cursor:pointer}
+.stripnav button:hover{border-color:var(--accent);color:var(--accent-ink)}
+.strip{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(220px,260px);gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 4px 24px;scrollbar-width:thin}
+.place{scroll-snap-align:start;display:grid;grid-template-rows:auto 1fr;background:var(--card);border:0;border-radius:var(--r-lg);box-shadow:0 10px 24px var(--shadow);overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s, box-shadow .15s}
 .place:hover{transform:translateY(-3px);box-shadow:0 10px 24px var(--shadow)}
-.place img{display:block;width:100%;aspect-ratio:232/108;height:auto;object-fit:cover;border-bottom:1px solid var(--line)}
+.place img{display:block;width:100%;aspect-ratio:232/108;height:auto;object-fit:cover}
 .place .body{padding:12px 14px 14px;display:grid;gap:3px;align-content:start}
-.place .ref{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
+.place .ref{font:italic 400 13.5px/1.3 var(--f-display);color:var(--accent-ink);}
 .place h3{font-family:var(--f-display);font-weight:400;font-size:21px;margin:0;line-height:1.15}
 .place p{margin:0;font-size:14px;color:var(--muted)}
 
 /* wiki */
-.wiki{display:grid;gap:18px}
+.wiki-sec{display:grid;gap:18px}
+.wiki{display:grid;grid-template-columns:230px minmax(0,1fr);gap:28px;align-items:start}
+.wtoc{position:sticky;top:92px;max-height:calc(100vh - 110px);overflow:auto;background:var(--card);border:0;box-shadow:0 12px 28px var(--shadow);border-radius:var(--r-lg);font-size:14px;scrollbar-width:thin}
+.wtoc h3{margin:0;padding:14px 18px;background:linear-gradient(135deg,var(--peach),var(--lav));color:var(--ink);font:italic 400 20px/1.2 var(--f-display)}
+.wtoc ul{list-style:none;margin:0;padding:4px 0 8px}
+.wtoc li.g{padding:12px 18px 2px;font:italic 400 16px/1.3 var(--f-display)}
+.wtoc li.g a{color:var(--accent-ink);text-decoration:none}
+.wtoc li a.e{display:block;padding:3px 18px 3px 26px;text-decoration:none;color:var(--muted);border-left:2px solid transparent}
+.wtoc li a.e:hover{color:var(--ink);border-left-color:var(--accent)}
+.wgroups{display:grid;gap:18px;min-width:0}
 .wgroup{display:grid;gap:12px}
-.wgroup > h3{font-family:var(--f-mono);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin:8px 0 0;padding-bottom:6px;border-bottom:1px solid var(--line)}
-.entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px}
-.entry{padding:16px 18px;border:1px solid var(--line);border-radius:6px;background:var(--card);min-width:0;scroll-margin-top:24px;transition:box-shadow .3s, border-color .3s}
+.wgroup > h3{font:italic 400 26px/1.2 var(--f-display);color:var(--accent-ink);margin:14px 0 0;padding-bottom:8px;border-bottom:1px dashed var(--line-2)}
+:root[data-theme="dark"] .wgroup > h3{color:var(--accent-ink)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .wgroup > h3{color:var(--accent-ink)} }
+.entries{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.entry{padding:18px 20px;border:0;box-shadow:0 10px 24px var(--shadow);border-radius:var(--r-lg);background:var(--card);min-width:0;transition:box-shadow .3s, border-color .3s}
 .entry.flash{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
-.entry .ref{font-family:var(--f-mono);font-size:11px;color:var(--muted);letter-spacing:.06em}
-.entry h4{font-family:var(--f-display);font-weight:400;font-size:23px;margin:2px 0 6px}
+.entry:target{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+.entry .ref{font:italic 400 14px/1.3 var(--f-display);color:var(--accent-ink);}
+.entry h4{font-family:var(--f-display);font-weight:400;font-size:26px;margin:2px 0 6px}
 .entry p{margin:0 0 10px;font-size:15px}
 .entry .where{font-family:var(--f-mono);font-size:12px;color:var(--muted);margin:0 0 8px;overflow-wrap:anywhere}
-.entry .back{font-size:13px;font-weight:600;color:var(--accent);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
-.entry .more{font-size:14px;font-weight:600;color:var(--accent);text-decoration:none}
+.entry .back{font-size:13px;font-weight:600;color:var(--accent-ink);text-decoration:none;background:none;border:0;padding:0;cursor:pointer}
+.entry .more{font-size:14px;font-weight:600;color:var(--accent-ink);text-decoration:none}
 .entry .more:hover{text-decoration:underline}
-.entry .cover{margin:-16px -18px 12px}
-.entry .cover img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:6px 6px 0 0;border-bottom:1px solid var(--line)}
-.foot{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.entry .cover{margin:-18px -20px 14px}
+.entry .cover img{display:block;width:100%;aspect-ratio:4/3;height:auto;object-fit:cover;border-radius:var(--r-lg) var(--r-lg) 0 0}
+.foot{color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding-top:14px;margin:0}
+.foot a{color:var(--civic-2);font-weight:600}
+:root[data-theme="dark"] .foot a{color:var(--accent-ink)}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]) .foot a{color:var(--accent-ink)} }
 
+@media (max-width:900px){
+  .wiki{grid-template-columns:1fr}
+  .wtoc{position:static;max-height:none}
+  .wtoc ul{display:flex;flex-wrap:wrap;gap:2px 4px;padding:8px 10px 12px}
+  .wtoc li.g{width:100%;padding:8px 4px 2px}
+  .wtoc li a.e{padding:3px 8px;border:1px solid var(--line);border-radius:999px}
+}
 @media (max-width:720px){
   .head{grid-template-columns:1fr}
   .mapwrap{width:860px}
   .tip{width:min(240px,82%)}
 }
-@media (prefers-reduced-motion: reduce){ *{transition:none!important;scroll-behavior:auto!important} }
 .moon{text-decoration:none;opacity:.28;filter:grayscale(1);transition:opacity .4s,filter .4s}
 .moon:hover,.moon:focus-visible{opacity:.9;filter:none}
 </style>
 
 </head>
 <body>
-<div class="page">
-  <header class="head">
-    <div>
-      <p class="kicker">Modern Omegaverse City Life · Kingdom of Edevane</p>
-      <h1>Bellgrave</h1>
-      <p class="tagline">Old Stone. New Glass. Filtered Air.</p>
-      <p class="intro">Edevane's capital on the River Wend: finance, Parliament, hospitals, newspapers, and a few million people living politely around each other's biology. Hover a dot on the map to see a district. Pick a card below to open its wiki page.</p>
-    </div>
-    <dl class="facts">
-      <dt>River</dt><dd>the Wend</dd>
-      <dt>Hills</dt><dd>the Greyfells, north</dd>
-      <dt>Districts</dt><dd>10</dd>
-      <dt>Rail</dt><dd>Northvale, 40 min</dd>
-    </dl>
-  </header>
+<a class="skip" href="#main">Skip to content</a>
+<!-- build:chrome -->
+<div class="util"><div class="wrap"><span><span class="flag" aria-hidden="true"></span><b>City of Bellgrave</b> · Capital of the Kingdom of Edevane <span class="who">· a fictional city, guide to the Modern Omegaverse City Life bot</span></span><span class="util-r"><a href="https://github.com/Allmi/RoUn" aria-label="Visit the RoUn hub">RoUn hub ↗</a><button type="button" class="theme">Theme</button></span></div></div>
+<header class="mast"><div class="wrap"><a class="brand" href="../"><svg class="crest" viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2.5 37 8v14.5c0 11-7.6 18.6-17 22.5C10.6 41.1 3 33.5 3 22.5V8z" fill="#3a3050" stroke="#d1a172" stroke-width="1.6"/><path d="M8.5 17.5l4.5-4.8 3.4 3 4.6-6.2 4.8 6.2 2.9-2.6 2.8 4.4" fill="none" stroke="#f8efe6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 29.5v-4a6 6 0 0 1 12 0v4z" fill="#e0b083"/><path d="M20 19.6v-1.8" stroke="#e0b083" stroke-width="1.4"/><path d="M11.5 30h17" stroke="#f8efe6" stroke-width="1.4"/><path d="M9.5 34.6c2-1.3 3.6-1.3 5.4 0s3.6 1.3 5.3 0 3.4-1.3 5.3 0 3.3 1.3 5 0" fill="none" stroke="#f8efe6" stroke-width="1.4" stroke-linecap="round"/><path d="M13 38.6c1.7-1.1 3.1-1.1 4.6 0s3.1 1.1 4.7 0 3.1-1.1 4.7 0" fill="none" stroke="#f8efe6" stroke-width="1.3" stroke-linecap="round"/></svg><span><small>City of</small><b>Bellgrave</b></span></a><nav class="navbar" id="nav" aria-label="Main menu"><a href="../">Home</a><a href="../map/" aria-current="page">City map</a><a href="../map/#w-districts">Districts</a><a href="../map/#w-places">Places</a><a href="../map/#w-landmarks">Landmarks</a><a href="../map/#w-beyond">Beyond the city</a><a href="../map/#wiki-h">City Wiki</a></nav><button type="button" class="navbtn" aria-expanded="false" aria-controls="nav"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 5h14M3 10h14M3 15h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Menu</button></div></header>
+<!-- /build:chrome -->
 
-  <section aria-label="City map">
+<div class="band"><div class="wrap head">
+  <div>
+    <ol class="crumbs" aria-label="Breadcrumb"><li><a href="../">Home</a></li><li aria-current="page">City map &amp; wiki</li></ol>
+    <p class="kicker">Modern Omegaverse City Life · Kingdom of Edevane</p>
+    <h1>Bellgrave</h1>
+    <p class="tagline">Old Stone. New Glass. Filtered Air.</p>
+    <p class="intro">Edevane's capital on the River Wend: finance, Parliament, hospitals, newspapers, and a few million people living politely around each other's biology. Hover a dot on the map to see a district. Pick a card below to open its wiki page.</p>
+  </div>
+  <dl class="facts">
+    <dt>River</dt><dd>the Wend</dd>
+    <dt>Hills</dt><dd>the Greyfells, north</dd>
+    <dt>Districts</dt><dd>10</dd>
+    <dt>Rail</dt><dd>Northvale, 40 min</dd>
+  </dl>
+</div></div>
+
+<main id="main" class="wrap mappage">
+  <section aria-labelledby="map-h">
+    <div class="sechead">
+      <div><span class="eyebrow">Interactive guide</span><h2 id="map-h">City map</h2></div>
+      <ul class="legend" aria-label="Map key"><li><i></i>District</li><li><i class="sq"></i>Out of the city</li><li><i class="sm"></i>Landmark</li></ul>
+    </div>
     <div class="mapscroll">
       <div class="mapwrap" id="map">
         <img src="../assets/bellgrave-map.jpg" alt="Painted map of Bellgrave on the River Wend, with the Greyfells on the horizon" width="1536" height="848">
@@ -153,7 +164,7 @@ h2{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,3.2vw,34px)
 
   <section aria-labelledby="places-h">
     <div class="sechead">
-      <h2 id="places-h">Places</h2>
+      <div><span class="eyebrow">Where people work</span><h2 id="places-h">Places</h2></div>
       <div class="stripnav">
         <button type="button" id="prev" aria-label="Scroll places left">‹</button>
         <button type="button" id="next" aria-label="Scroll places right">›</button>
@@ -162,17 +173,27 @@ h2{font-family:var(--f-display);font-weight:400;font-size:clamp(26px,3.2vw,34px)
     <div class="strip" id="strip"></div>
   </section>
 
-  <section class="wiki" aria-labelledby="wiki-h">
-    <div class="sechead"><h2 id="wiki-h">City Wiki</h2><p>Addresses read <span style="font-family:var(--f-mono)">District / Neighborhood / Place</span>.</p></div>
-    <div class="wgroup"><h3>Districts</h3><div class="entries" id="w-districts"></div></div>
-    <div class="wgroup"><h3>Places</h3><div class="entries" id="w-places"></div></div>
-    <div class="wgroup"><h3>Landmarks</h3><div class="entries" id="w-landmarks"></div></div>
-    <div class="wgroup"><h3>Beyond the city</h3><div class="entries" id="w-beyond"></div></div>
+  <section class="wiki-sec" aria-labelledby="wiki-h">
+    <div class="sechead"><div><span class="eyebrow">Living reference</span><h2 id="wiki-h">City Wiki</h2></div><p>Addresses read <span style="font-family:var(--f-mono)">District / Neighborhood / Place</span>.</p></div>
+    <div class="wiki">
+      <nav class="wtoc" aria-label="Wiki index"><h3>In the wiki</h3><ul id="wtoc"></ul></nav>
+      <div class="wgroups">
+        <div class="wgroup"><h3>Districts</h3><div class="entries" id="w-districts"></div></div>
+        <div class="wgroup"><h3>Places</h3><div class="entries" id="w-places"></div></div>
+        <div class="wgroup"><h3>Landmarks</h3><div class="entries" id="w-landmarks"></div></div>
+        <div class="wgroup"><h3>Beyond the city</h3><div class="entries" id="w-beyond"></div></div>
+      </div>
+    </div>
   </section>
 
-  <p class="foot"><a href="../">← Modern Omegaverse City Life</a> · Map v0.4 · painted map, label-free panorama. Names marked draft may still change. <a class="moon" href="../hunt/" aria-label="After dark">🌒</a></p>
-</div>
+  <p class="foot"><a href="../">← Modern Omegaverse City Life</a> · Map v0.5 · painted map, label-free panorama. Names marked draft may still change. <a class="moon" href="../hunt/" aria-label="After dark">🌒</a></p>
+</main>
 
+<!-- build:footer -->
+<footer class="civic-foot"><div class="wrap"><div class="fgrid"><div><div class="fbrand"><svg class="crest" viewBox="0 0 40 48" aria-hidden="true"><path d="M20 2.5 37 8v14.5c0 11-7.6 18.6-17 22.5C10.6 41.1 3 33.5 3 22.5V8z" fill="#3a3050" stroke="#d1a172" stroke-width="1.6"/><path d="M8.5 17.5l4.5-4.8 3.4 3 4.6-6.2 4.8 6.2 2.9-2.6 2.8 4.4" fill="none" stroke="#f8efe6" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/><path d="M14 29.5v-4a6 6 0 0 1 12 0v4z" fill="#e0b083"/><path d="M20 19.6v-1.8" stroke="#e0b083" stroke-width="1.4"/><path d="M11.5 30h17" stroke="#f8efe6" stroke-width="1.4"/><path d="M9.5 34.6c2-1.3 3.6-1.3 5.4 0s3.6 1.3 5.3 0 3.4-1.3 5.3 0 3.3 1.3 5 0" fill="none" stroke="#f8efe6" stroke-width="1.4" stroke-linecap="round"/><path d="M13 38.6c1.7-1.1 3.1-1.1 4.6 0s3.1 1.1 4.7 0 3.1-1.1 4.7 0" fill="none" stroke="#f8efe6" stroke-width="1.3" stroke-linecap="round"/></svg><span><small>City of</small><b>Bellgrave</b></span></div><p>Edevane's capital on the River Wend, under the Greyfells. Finance, Parliament, hospitals, newspapers, and a few million people living politely around each other's biology.</p><p><a href="../map/">City map</a> · <a href="../map/#wiki-h">City Wiki</a></p></div><div><h2>Districts</h2><ul><li><a href="../places/crossgate.html">Crossgate</a></li><li><a href="../places/halloway.html">Halloway</a></li><li><a href="../places/kingsbank.html">Kingsbank</a></li><li><a href="../places/fenwick.html">Fenwick</a></li><li><a href="../places/wexley.html">Wexley</a></li><li><a href="../places/fleetside.html">Fleetside</a></li><li><a href="../places/ashcombe.html">Ashcombe</a></li><li><a href="../places/oldgate.html">Oldgate</a></li><li><a href="../places/regents-rise.html">Regent&#x27;s Rise</a></li><li><a href="../places/harrow-vale.html">Harrow Vale</a></li></ul></div><div><h2>Places</h2><ul><li><a href="../places/the-daily-cup.html">The Daily Cup</a></li><li><a href="../places/tallow-street-works.html">Tallow Street Works</a></li><li><a href="../places/corvane-financial.html">Corvane Financial</a></li><li><a href="../places/bellgrave-general.html">Bellgrave General</a></li><li><a href="../places/the-bellgrave-courier.html">The Bellgrave Courier</a></li><li><a href="../places/house-of-edevane.html">House of Edevane</a></li><li><a href="../places/clearway.html">Clearway Air &amp; Scent</a></li><li><a href="../places/concord.html">Concord</a></li></ul></div><div><h2>Landmarks</h2><ul><li><a href="../places/kingsbank-riverbank.html">Kingsbank Riverbank</a></li><li><a href="../places/old-stone-bridge.html">The old stone bridge</a></li><li><a href="../places/iron-bridge.html">The iron bridge</a></li><li><a href="../places/wend-docks.html">Wend Docks</a></li><li><a href="../places/harrow-vale-market.html">Harrow Vale Market</a></li></ul></div><div><h2>Beyond the city</h2><ul><li><a href="../map/#w-northvale">Northvale</a></li><li><a href="../map/#w-provinces">The Provinces</a></li><li><a href="../map/#w-airport">Bellgrave Airport</a></li><li><a href="../map/#w-calloway">The Calloway Estate</a></li></ul></div></div><div class="fbase"><span>Bellgrave is a fictional city. Modern Omegaverse City Life · Part of the RoUn collection.</span><span>Names marked draft may still change. <a href="https://github.com/Allmi/RoUn">RoUn hub ↗</a></span></div></div></footer>
+<!-- /build:footer -->
+
+<script src="../assets/city.js"></script>
 <script src="../places/pages.js"></script>
 <script>
 /* Place pages and finished images come from ../places/pages.js (generated by Map/build/build_places.py). */
@@ -203,17 +224,17 @@ const DISTRICTS = [
 const EDGES = [
   {id:"northvale", name:"To Northvale", x:98, y:5, ref:"F1", line:"University town, 40 minutes by rail.",
    body:"Bellgrave's satellite university town, northeast toward the Greyfells. Northvale graduates commute in, move in, or stay away on purpose.", where:"Northvale (outside the city)",
-   cover:"../assets/place-northvale.jpg", coverAlt:"Northvale at dusk: an iron gate opening onto a lamplit lawn and fountain, ivy-covered stone halls, a spired main building on the hill, and floodlit sports fields",
+   cover:"../assets/thumb/place-northvale.jpg", coverAlt:"Northvale at dusk: an iron gate opening onto a lamplit lawn and fountain, ivy-covered stone halls, a spired main building on the hill, and floodlit sports fields",
    link:{href:"https://saucepan.ai/companion/8b5e44fe-17c6-4d4d-95da-8f27ec7c61e9", text:"Got into Northvale? Congratulations. It's this way →"}},
   {id:"provinces", name:"To the Provinces", x:2.2, y:44.4, ref:"A4", line:"Estates and vineyards, old families on old land.",
    body:"The countryside west of the capital: estates, vineyards, and pack families who still run their land the old way. Their trains end at Harrow Vale.", where:"The Provinces (outside the city)",
-   cover:"../assets/place-provinces.jpg", coverAlt:"Provincial vineyard country: grapevines and a stone farmhouse with wisteria, cypress-lined hills, a hilltop villa, and a steam train crossing a viaduct"},
+   cover:"../assets/thumb/place-provinces.jpg", coverAlt:"Provincial vineyard country: grapevines and a stone farmhouse with wisteria, cypress-lined hills, a hilltop villa, and a steam train crossing a viaduct"},
   {id:"airport", name:"To Bellgrave Airport", x:98.2, y:60.5, ref:"F3", line:"International flights, east of the city.",
    body:"Bellgrave's international airport, east along the Wend. Diplomats, executives, and visiting families come in this way.", where:"Bellgrave Airport (outside the city)",
-   cover:"../assets/place-airport.jpg", coverAlt:"Bellgrave Airport: travellers with suitcases under a curved glass canopy, a porter loading a car, the control tower, and snowy mountains beyond"},
+   cover:"../assets/thumb/place-airport.jpg", coverAlt:"Bellgrave Airport: travellers with suitcases under a curved glass canopy, a porter loading a car, the control tower, and snowy mountains beyond"},
   {id:"calloway", name:"To the Calloway Estate", x:2.2, y:9.5, ref:"A1", line:"A pack house deep in the pinewoods.",
    body:"A modern craftsman sanctuary deep in the woods below the Greyfells, where an eight-member pack shares one sprawling nest, warm timber walls, and a fierce territorial loyalty. One of the old pack houses that never put their wolves to sleep.", where:"The Calloway Estate (outside the city)",
-   cover:"../assets/place-calloway-estate.jpg", coverAlt:"The Calloway Estate at golden hour: a timber and stone craftsman house among tall pines, glowing glass walls, coats and boots by the door, a long table of mugs, blanket-piled chairs, and a pool, with snowy mountains beyond",
+   cover:"../assets/thumb/place-calloway-estate.jpg", coverAlt:"The Calloway Estate at golden hour: a timber and stone craftsman house among tall pines, glowing glass walls, coats and boots by the door, a long table of mugs, blanket-piled chairs, and a pool, with snowy mountains beyond",
    link:{href:"https://saucepan.ai/companion/052ceadb-b01f-47e7-9910-1c740ce197dd", text:"Visit the Calloway Pack, by @anonnynonnamouse →"}}
 ];
 const LANDMARKS = [
@@ -244,7 +265,7 @@ const PLACES = [
   {id:"clearway", name:"Clearway Air & Scent", district:"harrowvale", nb:"Harrow Vale", line:"Filters, fans, and a Monday whiteboard.", img:"../assets/card-clearway.jpg",
    body:"A small local firm in a Harrow Vale workshop. Its technicians fit and fix the air and scent-control units that keep the city's shared air polite, and the week starts at the job board."},
   {id:"concord", name:"Concord", district:"ashcombe", nb:"Ashcombe", line:"Behind the garden wall.", img:"../assets/card-concord.jpg",
-   cover:"../assets/place-concord.jpg", coverAlt:"Concord Society, Bellgrave Residence: a terraced pale-stone building with planted balconies, behind a hedge and a low gate wall",
+   cover:"../assets/thumb/place-concord.jpg", coverAlt:"Concord Society, Bellgrave Residence: a terraced pale-stone building with planted balconies, behind a hedge and a low gate wall",
    body:"Concord's Bellgrave residence, discreet and well kept. From the street you see a wall, a gate, and the tops of old trees. Concord is a known name in Ashcombe, and it is not taking new members.",
    link:{href:"https://saucepan.ai/companion/81df2822-336c-40d4-aad6-5efb44001e29", text:"Sponsored by Concord? Congratulations. Residents' entrance is this way →"}}
 ];
@@ -252,7 +273,7 @@ const PLACES = [
 /* ---------- pins and tooltip ---------- */
 const map=document.getElementById("map"), tip=document.getElementById("tip");
 const all=[...DISTRICTS,...EDGES,...LANDMARKS];
-const kind=d=>EDGES.includes(d)?"BEYOND THE CITY":LANDMARKS.includes(d)?"LANDMARK":"DISTRICT";
+const kind=d=>EDGES.includes(d)?"Beyond the city":LANDMARKS.includes(d)?"Landmark":"District";
 let current=null, hideTimer=null;
 all.forEach(d=>{
   const b=document.createElement("button");
@@ -298,7 +319,7 @@ PLACES.forEach(p=>{
   const a=document.createElement("a");
   a.className="place"; a.href="#w-"+p.id; a.dataset.go=p.id;
   a.innerHTML=`<img src="${p.img}" alt="" loading="lazy">
-  <div class="body"><span class="ref">${byId[p.district].name.toUpperCase()}</span><h3>${p.name}</h3><p>${p.line}</p></div>`;
+  <div class="body"><span class="ref">${byId[p.district].name}</span><h3>${p.name}</h3><p>${p.line}</p></div>`;
   strip.appendChild(a);
 });
 const step=()=>Math.max(240,strip.clientWidth*0.8);
@@ -307,14 +328,17 @@ document.getElementById("next").onclick=()=>strip.scrollBy({left:step(),behavior
 
 /* ---------- wiki ---------- */
 function entry(d,where,ref,extra){
-  const pg=PAGES[d.id], cover=d.cover||(pg&&pg.img);
+  const pg=PAGES[d.id], cover=d.cover||(pg&&(pg.thumb||pg.img));
   const fig=cover?`<figure class="cover"><img src="${cover}" alt="${d.coverAlt||""}" loading="lazy"></figure>`:"";
-  return `<article class="entry" id="w-${d.id}">${fig}<span class="ref">${(extra||ref).toUpperCase()}</span><h4>${d.name.replace(/^To /,"")}</h4><p>${d.body}</p><p class="where">${where}</p>${d.link?`<p><a class="more" href="${d.link.href}" target="_blank" rel="noopener">${d.link.text}</a></p>`:""}${pg?`<p><a class="more" href="${pg.href}">Visit the place →</a></p>`:""}<button type="button" class="back" data-pin="${d.id}">Show on map ↑</button></article>`;
+  return `<article class="entry" id="w-${d.id}">${fig}<span class="ref">${extra||ref}</span><h4>${d.name.replace(/^To /,"").replace(/^./,c=>c.toUpperCase())}</h4><p>${d.body}</p><p class="where">${where}</p>${d.link?`<p><a class="more" href="${d.link.href}" target="_blank" rel="noopener">${d.link.text}</a></p>`:""}${pg?`<p><a class="more" href="${pg.href}">Visit the place →</a></p>`:""}<button type="button" class="back" data-pin="${d.id}">Show on map ↑</button></article>`;
 }
 document.getElementById("w-districts").innerHTML=DISTRICTS.map(d=>entry(d,d.where,"District")).join("");
 document.getElementById("w-places").innerHTML=PLACES.map(p=>{const dd=byId[p.district];return entry(p,`${dd.name} / ${p.nb} / ${p.name}`,dd.ref,dd.name)}).join("");
 document.getElementById("w-landmarks").innerHTML=LANDMARKS.map(d=>entry(d,d.where,"Landmark")).join("");
 document.getElementById("w-beyond").innerHTML=EDGES.map(d=>entry(d,d.where,"Beyond the city")).join("");
+/* wiki index beside the entries */
+document.getElementById("wtoc").innerHTML=[["Districts","w-districts",DISTRICTS],["Places","w-places",PLACES],["Landmarks","w-landmarks",LANDMARKS],["Beyond the city","w-beyond",EDGES]]
+  .map(([t,id,list])=>`<li class="g"><a href="#${id}">${t}</a></li>`+list.map(d=>`<li><a class="e" href="#w-${d.id}">${d.name.replace(/^To (the )?/,"")}</a></li>`).join("")).join("");
 
 document.addEventListener("click",e=>{
   const go=e.target.closest("[data-go]");
